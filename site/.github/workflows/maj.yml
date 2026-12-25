@@ -1,0 +1,99 @@
+name: Mise à jour des vidéos
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Relever les flux des chaînes
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, time, urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          CHAINES = [
+              ("UCReER9MDq3GhMEKK7Hpf4Ng", "Philippe Delage"),
+              ("UCBiAHZy9Gghpt0JyDaz3SYw", "Xavier Tytelman"),
+          ]
+          FICHIER = "site/videos.json"
+          GARDER = 60
+          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          FLUX = "https://www.youtube.com/feeds/videos.xml?channel_id="
+
+          def lire_flux(identifiant):
+              for essai in range(4):
+                  try:
+                      requete = urllib.request.Request(FLUX + identifiant, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(requete, timeout=30) as reponse:
+                          racine = ET.fromstring(reponse.read())
+                      videos = []
+                      for entree in racine.findall("a:entry", NS):
+                          videos.append({
+                              "id": entree.findtext("yt:videoId", namespaces=NS),
+                              "titre": entree.findtext("a:title", namespaces=NS),
+                              "date": entree.findtext("a:published", namespaces=NS),
+                          })
+                      return [v for v in videos if v["id"]]
+                  except Exception as erreur:
+                      print("Flux", identifiant, "essai", essai + 1, ":", erreur)
+                      time.sleep(10)
+              return None
+
+          try:
+              with open(FICHIER, encoding="utf-8") as f:
+                  ancien = {c["id"]: c["videos"] for c in json.load(f)["chaines"]}
+          except Exception:
+              ancien = {}
+
+          chaines = []
+          for identifiant, nom in CHAINES:
+              connues = {v["id"]: v for v in ancien.get(identifiant, [])}
+              nouvelles = lire_flux(identifiant)
+              if nouvelles is None:
+                  print("Flux indisponible pour", nom, ": liste precedente conservee")
+              else:
+                  for v in nouvelles:
+                      connues[v["id"]] = v
+              videos = sorted(connues.values(), key=lambda v: v["date"] or "", reverse=True)[:GARDER]
+              chaines.append({"id": identifiant, "nom": nom, "videos": videos})
+              print(nom, ":", len(videos), "videos")
+
+          os.makedirs("site", exist_ok=True)
+          with open(FICHIER, "w", encoding="utf-8") as f:
+              json.dump({"maj": datetime.now(timezone.utc).isoformat(timespec="seconds"), "chaines": chaines}, f, ensure_ascii=False, indent=1)
+          PYTHON
+
+      - name: Enregistrer la liste dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/videos.json
+          git diff --cached --quiet || (git commit -m "Mise à jour de la liste des vidéos" && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
