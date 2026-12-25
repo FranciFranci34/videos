@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vidéos</title>
+<style>
+  :root { --fond: #faf8f5; --texte: #1f1d1a; --discret: #6b665f; --trait: #e4dfd7; --carte: #ffffff; --accent: #2f5d50; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #171614; --texte: #ece8e1; --discret: #a09a90; --trait: #33302b; --carte: #211f1c; --accent: #8fc3b2; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0; }
+  #maj { color: var(--discret); font-size: 14px; margin: 4px 0 24px; }
+  #lecteur { display: none; margin-bottom: 32px; }
+  #lecteur.ouvert { display: block; }
+  #cadre { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+  #cadre iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #titre-lecture { font-size: 18px; font-weight: 600; margin: 12px 0 0; }
+  h2 { font-size: 18px; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--trait); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .video { display: block; width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; cursor: pointer; }
+  .video:hover, .video:focus-visible { border-color: var(--accent); outline: none; }
+  .video.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .video img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--trait); }
+  .video span { display: block; padding: 10px 12px 0; font-size: 15px; line-height: 1.35; font-weight: 600; }
+  .video small { display: block; padding: 4px 12px 12px; color: var(--discret); font-size: 13px; }
+  #message { color: var(--discret); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vidéos</h1>
+  <p id="maj"></p>
+  <section id="lecteur">
+    <div id="cadre"></div>
+    <p id="titre-lecture"></p>
+  </section>
+  <div id="listes"><p id="message">Chargement de la liste…</p></div>
+</main>
+<script>
+  const listes = document.getElementById('listes');
+  const lecteur = document.getElementById('lecteur');
+  const cadre = document.getElementById('cadre');
+  const titreLecture = document.getElementById('titre-lecture');
+  const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const moment = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+  function lire(video, bouton) {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.id) + '?autoplay=1&rel=0';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.title = video.titre;
+    cadre.replaceChildren(iframe);
+    titreLecture.textContent = video.titre;
+    lecteur.classList.add('ouvert');
+    document.querySelectorAll('.video.active').forEach(b => b.classList.remove('active'));
+    bouton.classList.add('active');
+    lecteur.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function afficher(donnees) {
+    listes.replaceChildren();
+    for (const chaine of donnees.chaines) {
+      const titre = document.createElement('h2');
+      titre.textContent = chaine.nom;
+      const grille = document.createElement('div');
+      grille.className = 'grille';
+      for (const video of chaine.videos) {
+        const bouton = document.createElement('button');
+        bouton.className = 'video';
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.alt = '';
+        image.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(video.id) + '/mqdefault.jpg';
+        image.onerror = () => image.remove();
+        const nom = document.createElement('span');
+        nom.textContent = video.titre;
+        const date = document.createElement('small');
+        date.textContent = video.date ? jour.format(new Date(video.date)) : '';
+        bouton.append(image, nom, date);
+        bouton.addEventListener('click', () => lire(video, bouton));
+        grille.append(bouton);
+      }
+      if (!chaine.videos.length) {
+        const vide = document.createElement('p');
+        vide.id = 'message';
+        vide.textContent = 'Aucune vidéo relevée pour le moment.';
+        listes.append(titre, vide);
+      } else {
+        listes.append(titre, grille);
+      }
+    }
+    if (donnees.maj) document.getElementById('maj').textContent = 'Liste mise à jour le ' + moment.format(new Date(donnees.maj));
+  }
+
+  fetch('videos.json', { cache: 'no-store' })
+    .then(reponse => { if (!reponse.ok) throw new Error(reponse.status); return reponse.json(); })
+    .then(afficher)
+    .catch(() => { document.getElementById('message').textContent = "La liste n'est pas encore disponible. Elle apparaît après la première mise à jour automatique."; });
+</script>
+</body>
+</html>
