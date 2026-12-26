@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26T08:20:13+00:00",
+ "maj": "2026-12-26T13:08:01+00:00",
  "chaines": [
   {
    "id": "UCReER9MDq3GhMEKK7Hpf4Ng",
@@ -86,6 +86,16 @@
    "id": "UCBRwO2eFDI5qz4NUbYS4T5g",
    "nom": "Philippe Delage Analyses",
    "videos": [
+    {
+     "id": "y8qWAmv0IE4",
+     "titre": "Mon trade sur Solana, de l'entrée à la sortie",
+     "date": "2026-12-26T12:29:07+00:00"
+    },
+    {
+     "id": "9hRaN9qpdKU",
+     "titre": "Bitcoin va aller chercher l'un de ces deux niveaux",
+     "date": "2026-12-26T10:07:39+00:00"
+    },
     {
      "id": "hOuXwJv4unk",
      "titre": "Ethereum : enfin un vrai setup de bottom",
