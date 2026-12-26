@@ -34,6 +34,7 @@ jobs:
 
           CHAINES = [
               ("UCReER9MDq3GhMEKK7Hpf4Ng", "Philippe Delage"),
+              ("UCBRwO2eFDI5qz4NUbYS4T5g", "Philippe Delage Analyses"),
               ("UCBiAHZy9Gghpt0JyDaz3SYw", "Xavier Tytelman"),
           ]
           FICHIER = "site/videos.json"
