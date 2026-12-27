@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T18:05:33+00:00",
+ "maj": "2026-12-27T22:18:48+00:00",
  "chaines": [
   {
    "id": "UCReER9MDq3GhMEKK7Hpf4Ng",
@@ -86,6 +86,11 @@
    "id": "UCBRwO2eFDI5qz4NUbYS4T5g",
    "nom": "Philippe Delage Analyses",
    "videos": [
+    {
+     "id": "DWf8XTaMqC4",
+     "titre": "Un short liquidé, c'est un ordre d'achat",
+     "date": "2026-12-27T19:47:07+00:00"
+    },
     {
      "id": "7IDlibhMeVc",
      "titre": "Hype, le prochain Solana ?",
