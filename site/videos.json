@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T00:52:18+00:00",
+ "maj": "2026-12-27T10:20:28+00:00",
  "chaines": [
   {
    "id": "UCReER9MDq3GhMEKK7Hpf4Ng",
@@ -86,6 +86,11 @@
    "id": "UCBRwO2eFDI5qz4NUbYS4T5g",
    "nom": "Philippe Delage Analyses",
    "videos": [
+    {
+     "id": "I2fdnU3cnTI",
+     "titre": "Pourquoi le prix va toujours chercher la liquidité",
+     "date": "2026-12-27T09:36:33+00:00"
+    },
     {
      "id": "r8aG9ARnSrs",
      "titre": "Pourquoi j'ai arrêté de trader en cette fin d'année",
