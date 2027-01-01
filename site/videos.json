@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T06:59:47+00:00",
+ "maj": "2027-01-01T17:27:33+00:00",
  "chaines": [
   {
    "id": "UCReER9MDq3GhMEKK7Hpf4Ng",
@@ -86,6 +86,31 @@
    "id": "UCBRwO2eFDI5qz4NUbYS4T5g",
    "nom": "Philippe Delage Analyses",
    "videos": [
+    {
+     "id": "9JMaTIbkuZ8",
+     "titre": "S&P 500 : la cassure que tout le monde attend",
+     "date": "2027-01-01T16:47:23+00:00"
+    },
+    {
+     "id": "vcxPUOOIJ0E",
+     "titre": "Le dollar : la meilleure valeur refuge au monde ?",
+     "date": "2027-01-01T14:38:04+00:00"
+    },
+    {
+     "id": "PFXpcu-1li8",
+     "titre": "Cette manipulation du marché a plus de 100 ans (Wyckoff)",
+     "date": "2027-01-01T12:04:36+00:00"
+    },
+    {
+     "id": "KUu_GGK-PYI",
+     "titre": "S&P 500 : attention, zone de danger",
+     "date": "2027-01-01T09:38:54+00:00"
+    },
+    {
+     "id": "XVQHhbzeWT0",
+     "titre": "Solana a le même setup que le Bitcoin",
+     "date": "2027-01-01T07:25:44+00:00"
+    },
     {
      "id": "pK8J7X33gCI",
      "titre": "Pourquoi les gros acteurs n'achètent jamais d'un coup",
@@ -339,7 +364,7 @@
     },
     {
      "id": "ITf6YM7Kctg",
-     "titre": "[🇺🇦⚔️🇷🇺] Comment la Russie exploite les trêves de Noël et étend le conflit à l'Europe",
+     "titre": "[🇺🇦⚔️🇷🇺] Comment la Russie exploite les trêves et étend le conflit à l'Europe",
      "date": "2026-12-27T12:33:13+00:00"
     },
     {
